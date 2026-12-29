@@ -9,6 +9,11 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = t => { t = clamp(t); return t * t * t * (t * (6 * t - 15) + 10); };
 
+/* ---------- backgrounds: one Belt purple by default; add ?colour to the address to see them in full colour ---------- */
+const COLOUR = new URLSearchParams(location.search).has('colour');
+if (COLOUR) for (const el of document.querySelectorAll('.place')) for (const a of ['src', 'poster', 'data-src'])
+  if (el.hasAttribute(a)) el.setAttribute(a, el.getAttribute(a).replace('mono/', ''));
+
 /* ---------- page state: runs with or without WebGL ---------- */
 let target = 0, s = 0, mx = 0, my = 0, px = 0, py = 0;
 const readScroll = () => { target = clamp(scrollY / Math.max(1, main.offsetHeight - innerHeight)) * LAST; }; // max: the page can load while its window has no size
@@ -32,7 +37,20 @@ function page(v) {
   });
   const end = v > LAST - .28;
   endPanel.classList.toggle('show', end); bar.classList.toggle('away', end);
+  next.classList.toggle('last', end); ring.style.strokeDashoffset = (1 - s / LAST).toFixed(4);
 }
+
+/* ---------- keep-scrolling button, footer film, contact card ---------- */
+const next = $('.next'), ring = $('.fill', next), foot = $('.foot'), footFilm = $('.place', foot), card = $('#card');
+next.addEventListener('click', () => {
+  const to = Math.floor(target + .3) + 1, top = to > LAST ? document.body.scrollHeight : to / LAST * (main.offsetHeight - innerHeight);
+  scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
+});
+new IntersectionObserver(([e]) => film(footFilm, e.isIntersecting, true), { rootMargin: '60% 0px' }).observe(foot);
+new IntersectionObserver(([e]) => next.classList.toggle('away', e.isIntersecting), { rootMargin: '0px 0px -18% 0px' }).observe(foot);
+$('#reach').addEventListener('click', () => card.showModal());
+card.addEventListener('click', e => { if (e.target === card) { const r = card.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) card.close(); } });
+
 readScroll(); s = target;
 
 let draw3d = null, last = performance.now();
@@ -53,7 +71,7 @@ const LIGHT = [ // key and rim colours taken from each background
   { key: '#ffeccf', rim: '#ffb27a', k: 2.8, r: 3.5, env: .8 },
   { key: '#fff0ea', rim: '#ff2f7d', k: 2.7, r: 6, env: .7 },
   { key: '#ffefdc', rim: '#ff2f55', k: 2.7, r: 4, env: .55 },
-].map(l => ({ ...l, key: new THREE.Color(l.key), rim: new THREE.Color(l.rim) }));
+].map(l => COLOUR ? l : { ...l, key: '#fff3dc', rim: '#b48aff', r: l.r * .8 }).map(l => ({ ...l, key: new THREE.Color(l.key), rim: new THREE.Color(l.rim) }));
 
 async function start() {
   const small = Math.min(innerWidth, innerHeight) < 600;
@@ -70,6 +88,7 @@ async function start() {
     const img = new Image(); img.src = `assets/${n}.jpg`; await img.decode();
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const c = cv.getContext('2d');
     c.drawImage(img, 0, 0, 512, 512); c.translate(1024, 0); c.scale(-1, 1); c.drawImage(img, 0, 0, 512, 512); c.setTransform(1, 0, 0, 1, 0, 0);
+    if (!COLOUR) { c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(0, 0, 1024, 512); c.globalCompositeOperation = 'source-over'; } // neutral reflections keep the yellow clean
     c.filter = 'blur(7px)'; c.fillStyle = '#fff'; c.fillRect(120, 70, 46, 330); c.fillRect(395, 110, 22, 260); c.fillRect(640, 60, 60, 300);
     const t = new THREE.CanvasTexture(cv); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
     const e = pmrem.fromEquirectangular(t).texture; t.dispose(); return e;
