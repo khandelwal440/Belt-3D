@@ -1,0 +1,9 @@
+# client originals and raw footage stay on this computer
+client-files/
+source/
+
+# left over from the earlier checkerboard look
+wall.js
+assets/logo.webp
+assets/logo-label.png
+assets/logo-wall.png
