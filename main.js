@@ -1,18 +1,12 @@
 import * as THREE from 'three';
 import { makeBottle } from './bottle.js';
+import { $, calm, COLOUR, film } from './site.js';
 
-const $ = (s, e = document) => e.querySelector(s);
 const canvas = $('#bottle'), scenes = [...document.querySelectorAll('.scene')], places = scenes.map(s => $('.place', s));
 const endPanel = $('.end'), bar = $('.bar'), main = $('main'), LAST = scenes.length - 1;
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = t => { t = clamp(t); return t * t * t * (t * (6 * t - 15) + 10); };
-
-/* ---------- backgrounds: one Belt purple by default; add ?colour to the address to see them in full colour ---------- */
-const COLOUR = new URLSearchParams(location.search).has('colour');
-if (COLOUR) for (const el of document.querySelectorAll('.place')) for (const a of ['src', 'poster', 'data-src'])
-  if (el.hasAttribute(a)) el.setAttribute(a, el.getAttribute(a).replace('mono/', ''));
 
 /* ---------- page state: runs with or without WebGL ---------- */
 let target = 0, s = 0, mx = 0, my = 0, px = 0, py = 0;
@@ -22,11 +16,6 @@ addEventListener('resize', readScroll);
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
 const step = v => { const i = Math.min(LAST - 1, Math.floor(v)); return i + ease((v - i - .22) / .56); }; // rest on each place, travel between
 
-function film(el, on, near) { // load a clip just before it is needed, and play it only while it shows
-  if (el.tagName !== 'VIDEO' || calm) return;
-  if (near && !el.src) el.src = el.dataset.src;
-  if (on && el.src && el.paused) el.play().catch(() => {}); else if (!on && !el.paused) el.pause();
-}
 function page(v) {
   scenes.forEach((el, i) => {
     const p = i ? clamp(v - i + 1) : 1, on = p > 0 && v - i < 1;
@@ -40,17 +29,15 @@ function page(v) {
   next.classList.toggle('last', end); ring.style.strokeDashoffset = (1 - s / LAST).toFixed(4);
 }
 
-/* ---------- keep-scrolling button, footer film, contact card ---------- */
-const next = $('.next'), ring = $('.fill', next), foot = $('.foot'), footFilm = $('.place', foot), card = $('#card');
+/* ---------- keep-scrolling button ---------- */
+const next = $('.next'), ring = $('.fill', next), play = $('.play');
+let onStage = true;
 next.addEventListener('click', () => {
-  const to = Math.floor(target + .3) + 1, top = to > LAST ? document.body.scrollHeight : to / LAST * (main.offsetHeight - innerHeight);
+  const to = Math.floor(target + .3) + 1, top = to > LAST ? play.offsetTop : to / LAST * (main.offsetHeight - innerHeight);
   scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
 });
-new IntersectionObserver(([e]) => film(footFilm, e.isIntersecting, true), { rootMargin: '60% 0px' }).observe(foot);
-new IntersectionObserver(([e]) => next.classList.toggle('away', e.isIntersecting), { rootMargin: '0px 0px -18% 0px' }).observe(foot);
-$('#reach').addEventListener('click', () => card.showModal());
-card.addEventListener('click', e => { if (e.target === card) { const r = card.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) card.close(); } });
-
+new IntersectionObserver(([e]) => next.classList.toggle('away', e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: '0px 0px -18% 0px' }).observe(play);
+new IntersectionObserver(([e]) => { onStage = e.isIntersecting; }).observe(main);
 readScroll(); s = target;
 
 let draw3d = null, last = performance.now();
@@ -60,7 +47,7 @@ function loop(now) {
   s = calm ? target : mix(s, target, 1 - Math.exp(-dt * 7));
   if (!calm) { px = mix(px, mx, 1 - Math.exp(-dt * 4)); py = mix(py, my, 1 - Math.exp(-dt * 4)); }
   const v = step(s); page(v);
-  draw3d?.(v, dt, now / 1000);
+  if (onStage) draw3d?.(v, dt, now / 1000);
 }
 requestAnimationFrame(loop);
 

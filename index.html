@@ -22,7 +22,7 @@
 <body>
 <header class="bar">
   <a class="mark" href="#top" aria-label="Belt, back to top"><img src="assets/logo.svg" alt="Belt" width="720" height="484"></a>
-  <a class="buy buy-small" href="https://blinkit.com/prn/x/prid/1506313" target="_blank" rel="noopener">Buy on Blinkit</a>
+  <a class="buy blinkit buy-small" href="https://blinkit.com/prn/x/prid/1506313" target="_blank" rel="noopener"><img src="assets/blinkit.svg" alt="Buy on Blinkit" width="114" height="30"></a>
 </header>
 
 <main id="top">
@@ -37,11 +37,21 @@
     <canvas id="bottle" tabindex="0" role="img" aria-label="Belt bottle in 3D. Drag, or use the left and right arrow keys, to turn it."></canvas>
     <div class="end">
       <h2><img src="assets/logo.svg" alt="Belt" width="720" height="484"><span>brings smiles</span></h2>
-      <a class="buy" href="https://blinkit.com/prn/x/prid/1506313" target="_blank" rel="noopener">Buy on Blinkit</a>
+      <a class="buy blinkit" href="https://blinkit.com/prn/x/prid/1506313" target="_blank" rel="noopener"><img src="assets/blinkit.svg" alt="Buy on Blinkit" width="114" height="30"></a>
       <p>Delivered in minutes in select areas of Pune. Also in&nbsp;stores.</p>
     </div>
   </div>
 </main>
+
+<section class="play" id="play" aria-label="Catch the smiles, a game">
+  <canvas></canvas>
+  <div class="score" aria-hidden="true"><p><img src="assets/smile.svg" alt="" width="96" height="96"><b>0</b></p><p><b>30</b></p></div>
+  <div class="ask" aria-live="polite">
+    <h2>Catch the smiles</h2>
+    <p>Move the bottle. Every candy you catch gives a smile.</p>
+    <button class="buy" type="button">Play</button>
+  </div>
+</section>
 
 <button class="next" type="button" aria-label="Next">
   <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="29"/><circle class="fill" cx="32" cy="32" r="29" pathLength="1"/><path d="M21 28l11 11 11-11"/></svg>
@@ -49,36 +59,35 @@
 
 <footer class="foot" id="contact">
   <div class="view" aria-hidden="true"><video class="place" muted loop playsinline preload="none" poster="assets/mono/hands.jpg" data-src="assets/mono/hands.mp4" tabindex="-1"></video></div>
-  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C60 10 110 12 170 38S290 70 350 44 470 6 540 30 650 66 720 48 840 14 910 34 1030 72 1100 46 1220 8 1290 28 1390 54 1440 40"/></svg>
   <div class="cols">
-    <div class="talk">
-      <h2>Stay in Touch, Stay&nbsp;Smiling!</h2>
-      <p>Whether it&rsquo;s love notes, collab ideas or &ldquo;Where can I get more Belt?&rdquo; &ndash; we&rsquo;re here for it.</p>
-      <div class="acts">
-        <a class="buy" href="https://blinkit.com/prn/x/prid/1506313" target="_blank" rel="noopener">Buy on Blinkit</a>
-        <button class="buy plain" id="reach" type="button" aria-haspopup="dialog">Contact us</button>
-      </div>
-    </div>
     <nav aria-label="Footer">
-      <a href="https://beltindia.in/brand-story" target="_blank" rel="noopener">About us</a>
+      <a href="about.html">About us</a>
       <a href="https://www.youtube.com/watch?v=2a3-ZWDg_GM" target="_blank" rel="noopener">Behind the scenes</a>
       <a href="https://www.instagram.com/belt_ind/" target="_blank" rel="noopener">Instagram</a>
+      <button class="buy" id="reach" type="button" aria-haspopup="dialog">Contact us</button>
     </nav>
   </div>
-  <p class="legal"><span>Copyright &copy; 2026 Belt</span><a href="https://beltindia.in/policies" target="_blank" rel="noopener">Policies</a></p>
+  <p class="legal"><span>Copyright &copy; 2027 Belt</span><a href="https://beltindia.in/policies" target="_blank" rel="noopener">Policies</a></p>
 </footer>
 
 <dialog id="card" aria-labelledby="card-title">
-  <h2 id="card-title">Contact us</h2>
+  <h2 id="card-title">Stay in Touch, Stay&nbsp;Smiling!</h2>
   <form method="dialog"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
-  <a class="big" href="tel:+917875698366">+91 78756 98366</a>
-  <a class="big" href="mailto:info@bhujbalfoods.com">info@bhujbalfoods.com</a>
+  <p>Whether it&rsquo;s love notes, collab ideas or &ldquo;Where can I get more Belt?&rdquo; &ndash; we&rsquo;re here for it.</p>
+  <div class="ways">
+    <a class="big" href="tel:+917875698366">+91 78756 98366</a>
+    <a class="big" href="mailto:info@bhujbalfoods.com">info@bhujbalfoods.com</a>
+  </div>
   <address>
     <p>Bhujbal Agro Foods OPC Private Limited<br>Post Box no. 27, Pune 411001</p>
     <p><b>Factory address</b><br>Padmshree Biotech<br>34 Old MIDC, Satara 415004</p>
   </address>
-  <a class="buy plain" href="https://wa.me/917875698366" target="_blank" rel="noopener">Connect on WhatsApp</a>
+  <div class="acts">
+    <a class="buy blinkit" href="https://blinkit.com/prn/x/prid/1506313" target="_blank" rel="noopener"><img src="assets/blinkit.svg" alt="Buy on Blinkit" width="114" height="30"></a>
+    <a class="buy dark" href="https://wa.me/917875698366" target="_blank" rel="noopener">Connect on WhatsApp</a>
+  </div>
 </dialog>
 <script type="module" src="main.js"></script>
+<script type="module" src="play.js"></script>
 </body>
 </html>
