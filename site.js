@@ -17,4 +17,20 @@ for (const box of document.querySelectorAll('.foot,.top'))
 
 const card = $('#card');
 $('#reach').addEventListener('click', () => card.showModal());
-card.addEventListener('click', e => { if (e.target === card) { const r = card.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) card.close(); } });
+const shutOutside = d => d.addEventListener('click', e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
+shutOutside(card);
+
+/* Behind the scenes plays in a popup; YouTube is only contacted once it is opened */
+const scenes = $('#scenes'), reel = document.createElement('dialog');
+reel.id = 'reel'; reel.setAttribute('aria-label', 'Behind the scenes');
+reel.innerHTML = '<form method="dialog"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form><div></div>';
+document.body.append(reel); shutOutside(reel);
+scenes.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return; // a deliberate new tab still works
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${new URL(scenes.href).searchParams.get('v')}?autoplay=1&playsinline=1&rel=0`;
+  f.title = 'Behind the scenes video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  $('div', reel).replaceChildren(f); reel.showModal();
+});
+reel.addEventListener('close', () => $('div', reel).replaceChildren()); // stops the sound
