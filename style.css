@@ -195,7 +195,7 @@ dialog .acts .buy{padding:0 14px;font-size:18px}
 .grape{background:#5f2c7d;color:var(--yellow)}
 .grape p{color:#fff}
 .sun{background:#f2c406;color:#4b1a75}
-.born h2{font-size:clamp(52px,8.4vw,150px);line-height:.9}
+.born h2{font-size:clamp(44px,5.8vw,108px);line-height:.96}
 .born>img{justify-self:center;width:auto;height:min(78svh,52vw);object-fit:contain;filter:drop-shadow(0 26px 24px rgb(110 62 0/.4));rotate:7deg;margin:5vw 0}
 .trio{display:grid;grid-template-columns:repeat(3,1fr)}
 .trio figure{position:relative;margin:0}
