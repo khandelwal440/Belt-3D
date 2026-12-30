@@ -7,14 +7,14 @@ const [count, clock] = box.querySelectorAll('.score b');
 const ROUND = 30, rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const load = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };
 
-let W = 0, H = 0, BW = 0, BH = 0, top = 0, U = 0; // bottle size, height of its mouth, candy length
+let W = 0, H = 0, BW = 0, BH = 0, top = 0, U = 0, F = 0; // bottle size, height of its mouth, candy length, smile size
 let x = 0, vx = 0, want = null, keys = 0, candies = [], smiles = [], playing = false, left = 0, got = 0, wait = 0, lastX = .5, seen = false, prev = 0;
 let best = 0; try { best = +localStorage.getItem('belt-best') || 0; } catch {}
 
 function size() {
   const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
   const d = Math.min(devicePixelRatio, 2); cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0);
-  x = W ? x / W * w : w / 2; W = w; H = h; BH = clamp(Math.min(H * .42, W * .7), 190, 420); BW = BH * 548 / 1112; top = H - BH * .94 + BH * .037; U = clamp(BW * .37, 40, 72);
+  x = W ? x / W * w : w / 2; W = w; H = h; BH = clamp(Math.min(H * .42, W * .7), 190, 420); BW = BH * 548 / 1112; top = H - BH * .94 + BH * .037; F = clamp(BW * .37, 40, 72); U = clamp(BW * .17, 21, 34);
   if (calm && !playing && open) draw();
 }
 function candy(hex, light, dark) { // one sugar-coated seed, drawn once
@@ -29,9 +29,9 @@ let open = null, face = null;
 function drop(p) {
   const big = playing && Math.random() < .09, reach = .5; // never too far from the last one to get there
   lastX = clamp(lastX + rnd(-reach, reach), .08, .92);
-  candies.push({ x: lastX * W, y: -U, v: H * (playing ? .4 + .42 * p : .24) * rnd(.92, 1.1), a: rnd(0, 6), s: rnd(-3, 3), k: Math.random() < .55 ? 0 : 1, big, z: big ? 1.7 : 1, in: 0 });
+  candies.push({ x: lastX * W, y: -U, v: H * (playing ? .4 + .42 * p : .24) * rnd(.92, 1.1), a: rnd(0, 6), s: rnd(-3, 3), k: Math.random() < .55 ? 0 : 1, big, in: 0 });
 }
-function smile(sx, sy, big) { smiles.push({ x: sx, y: sy, vx: rnd(-40, 40), vy: -H * rnd(.34, .48), t: 0, r: U * (big ? 1.25 : .8), w: rnd(0, 6), life: rnd(1.3, 1.8) }); }
+function smile(sx, sy, big) { smiles.push({ x: sx, y: sy, vx: rnd(-40, 40), vy: -H * rnd(.34, .48), t: 0, r: F * (big ? 1 : .8), w: rnd(0, 6), life: rnd(1.3, 1.8) }); }
 
 function step(dt) {
   const p = playing ? 1 - left / ROUND : 0;
@@ -51,7 +51,7 @@ function step(dt) {
     if (k.in) { k.in += dt; k.y += k.v * dt; k.x += (x - k.x) * .3; continue; }
     const y0 = k.y; k.y += k.v * dt; k.a += k.s * dt;
     if (y0 < top && k.y >= top && Math.abs(k.x - x) < BW * .46) {
-      k.in = dt; const n = k.big ? 3 : 1; for (let i = 0; i < n; i++) smile(x + rnd(-1, 1) * U * .4 * (n - 1), top - U * .4, k.big);
+      k.in = dt; const n = k.big ? 3 : 1; for (let i = 0; i < n; i++) smile(x + rnd(-1, 1) * F * .4 * (n - 1), top - F * .4, k.big);
       if (playing) { got += n; count.textContent = got; if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8); }
     }
   }
@@ -59,7 +59,12 @@ function step(dt) {
   for (const s of smiles) { s.t += dt; s.vy *= Math.exp(-dt * .9); s.x += (s.vx + Math.sin(s.t * 5 + s.w) * 30) * dt; s.y += s.vy * dt; }
   smiles = smiles.filter(s => s.t < s.life);
 }
-function bean(k) { const w = U * k.z; c.save(); c.translate(k.x, k.y); c.rotate(k.a); c.drawImage(KINDS[k.k], -w / 2, -w * .2875, w, w * .575); c.restore(); }
+const ONE = [[0, 0, 0]], THREE = [[-.5, .1, .5], [.45, -.32, -.6], [.35, .5, .2]]; // a bunch of three gives three smiles
+function bean(k) { // slim little seeds, the size they are next to a real bottle
+  c.save(); c.translate(k.x, k.y); c.rotate(k.a);
+  (k.big ? THREE : ONE).forEach(([a, b, r], i) => { c.save(); c.translate(a * U, b * U); c.rotate(r); c.drawImage(KINDS[(k.k + i) % 2], -U / 2, -U * .24, U, U * .48); c.restore(); });
+  c.restore();
+}
 function draw() {
   c.clearRect(0, 0, W, H);
   for (const k of candies) if (!k.in) bean(k);

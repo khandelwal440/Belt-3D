@@ -13,13 +13,13 @@ a{color:inherit}
 main{height:660vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
 .scene{position:absolute;inset:0;overflow:hidden}
-.scene:not(.hands){clip-path:inset(0 50%)}
+.scene:not(.first){clip-path:inset(0 50%)}
 .place{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;will-change:transform}
 
 .track .place{object-position:30% 60%}
 .friends .place{object-position:62% 50%}
-.hands::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(22 8 24/.7),rgb(22 8 24/0) 55%)}
-.hands{isolation:isolate} /* keeps the headline inside its scene, so the next one wipes over it */
+.first::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(22 8 24/.7),rgb(22 8 24/0) 55%)}
+.first{isolation:isolate} /* keeps the headline inside its scene, so the next one wipes over it */
 .line{z-index:1}
 
 #bottle{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .7s}
@@ -44,16 +44,18 @@ main{height:660vh}
   display:inline-flex;align-items:center;justify-content:center;border-radius:14px;white-space:nowrap;
   transition:background-color .2s,color .2s,transform .2s,opacity .3s,visibility .3s}
 .buy{background:var(--yellow);color:var(--ink);min-height:60px;padding:0 30px;font-size:20px}
-.buy-small{min-height:44px;padding:0 18px;font-size:15px}
 .buy:hover{background:#fff}
 .buy:active{transform:scale(.97)}
-/* Blinkit's own logo, in its own colours, so its button stays white */
-.blinkit{background:#fff}
-.blinkit:hover{background:#efe4fb}
-.blinkit img{display:block;height:36px;width:auto}
-.buy.blinkit,.end .buy.blinkit,dialog .acts .buy.blinkit{width:fit-content;flex:none;min-height:52px;padding:0 10px;border-radius:12px}
-.bar .buy.blinkit{min-height:44px;padding:0 9px}
-.bar .blinkit img{height:27px}
+/* Blinkit's app icon with its label under it */
+.bk{display:inline-flex;flex-direction:column;align-items:center;gap:7px;width:fit-content;color:#fff;text-decoration:none;font-weight:600;font-size:19px;line-height:1;letter-spacing:-.02em;white-space:nowrap;transition:transform .2s,opacity .3s,visibility .3s}
+.bk img{display:block;width:92px;height:92px;border-radius:11.4%}
+.bk:hover{transform:translateY(-3px)}
+.bk:active{transform:scale(.97)}
+.bar .bk{gap:5px;font-size:14px;text-shadow:0 1px 6px rgb(22 8 34/.6)}
+.bar .bk img{width:56px;height:56px}
+.end .bk{margin-top:30px}
+dialog .bk{color:var(--ink);font-size:16px}
+dialog .bk img{width:76px;height:76px;box-shadow:0 0 0 3px #fff}
 
 .end{opacity:0;visibility:hidden}
 .show{opacity:1!important;visibility:visible!important}
@@ -63,7 +65,6 @@ main{height:660vh}
 .end h2{font-weight:500;font-size:clamp(48px,7.6vw,122px);letter-spacing:-.065em;line-height:.95}
 .end h2 img{display:block;width:3.3em;max-width:100%;height:auto;margin-bottom:.12em}
 .end h2 span{white-space:nowrap}
-.end .buy{margin-top:34px}
 .end p{margin-top:16px;font-size:17px;font-weight:400}
 .rain::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--seam) 2%,transparent 34%),linear-gradient(90deg,rgb(30 4 32/.72),rgb(30 4 32/0) 72%)}
 
@@ -72,7 +73,8 @@ main{height:660vh}
   .end{top:auto;bottom:max(var(--pad),env(safe-area-inset-bottom));transform:none;width:auto;right:var(--pad)}
   .end h2{font-size:min(15.5vw,84px)}
   .end h2 img{width:2.1em}
-  .end .buy{width:100%;margin-top:18px;min-height:54px;font-size:18px}
+  .end .bk{margin-top:18px}
+  .end .bk img{width:80px;height:80px}
   .end p{margin-top:12px;font-size:15px}
   .rain::after{background:linear-gradient(0deg,var(--seam) 2%,transparent 30%),linear-gradient(0deg,rgb(30 4 32/.85),rgb(30 4 32/0) 75%)}
 }
@@ -118,8 +120,10 @@ dialog p{font-size:16px;font-weight:400;line-height:1.5}
 dialog h2~p{margin-top:14px;font-size:17px;max-width:30em}
 dialog .ways{margin-top:18px}
 dialog address{font-style:normal;display:grid;grid-template-columns:1.25fr 1fr;gap:16px 24px;margin-top:16px}
-dialog .acts{display:flex;align-items:center;gap:12px;margin-top:26px}
-dialog .acts .buy{flex:1}
+dialog .acts{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:12px;margin-top:26px}
+dialog .acts .buy{padding:0 14px;font-size:18px}
+.line-btn{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.line-btn:hover{background:var(--ink);color:#fff}
 .dark{background:var(--ink);color:#fff}
 .dark:hover{background:var(--purple)}
 .shut{position:absolute;top:20px;right:20px;width:48px;height:48px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;padding:12px}
@@ -131,8 +135,9 @@ dialog .acts .buy{flex:1}
   .foot nav{flex:none;display:grid;justify-items:start}
   .foot nav .buy{width:100%;margin:14px 0 0}
   dialog address{grid-template-columns:1fr}
-  dialog .acts{flex-direction:column;align-items:flex-start}
-  dialog .acts .buy{flex:none;width:100%;min-height:52px}
+  dialog .acts{grid-template-columns:auto 1fr}
+  dialog .acts .bk{grid-row:span 2;margin-right:6px}
+  dialog .acts .buy{min-height:50px;font-size:17px}
   dialog{padding:26px 22px}
   .next{right:10px;width:50px;height:50px;bottom:max(18px,env(safe-area-inset-bottom))}
 }

@@ -53,10 +53,10 @@ requestAnimationFrame(loop);
 
 /* ---------- the bottle ---------- */
 const LIGHT = [ // key and rim colours taken from each background
-  { key: '#ffe9c4', rim: '#3f8dff', k: 2.9, r: 6, env: .8 },
   { key: '#fff6e2', rim: '#cfe6ff', k: 2.6, r: 2.5, env: .85 },
   { key: '#ffeccf', rim: '#ffb27a', k: 2.8, r: 3.5, env: .8 },
   { key: '#fff0ea', rim: '#ff2f7d', k: 2.7, r: 6, env: .7 },
+  { key: '#ffe9c4', rim: '#3f8dff', k: 2.9, r: 6, env: .8 },
   { key: '#ffefdc', rim: '#ff2f55', k: 2.7, r: 4, env: .55 },
 ].map(l => COLOUR ? l : { ...l, key: '#fff3dc', rim: '#b48aff', r: l.r * .8 }).map(l => ({ ...l, key: new THREE.Color(l.key), rim: new THREE.Color(l.rim) }));
 
@@ -71,7 +71,7 @@ async function start() {
 
   // Reflections come from each background, plus two tall softboxes for a clean product highlight.
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envs = await Promise.all(['hands', 'track', 'sunset', 'friends', 'rain-env'].map(async n => {
+  const envs = await Promise.all(['track', 'sunset', 'friends', 'hands', 'rain-env'].map(async n => {
     const img = new Image(); img.src = `assets/${n}.jpg`; await img.decode();
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const c = cv.getContext('2d');
     c.drawImage(img, 0, 0, 512, 512); c.translate(1024, 0); c.scale(-1, 1); c.drawImage(img, 0, 0, 512, 512); c.setTransform(1, 0, 0, 1, 0, 0);
@@ -93,15 +93,15 @@ async function start() {
 
   const poses = () => tall ? [
     { x: 0, y: .75, z: -.98, k: Math.min(1, W * .94 / 10.2) },
-    { x: 0, y: -.1, z: 0, k: Math.min(.82, W * .74 / 4.5) },
     { x: 0, y: -.1, z: .17, k: Math.min(.8, W * .7 / 4.5) },
     { x: 0, y: -.1, z: -.22, k: Math.min(.82, W * .7 / 4.5) },
+    { x: 0, y: -.1, z: 0, k: Math.min(.82, W * .74 / 4.5) },
     { x: 0, y: 2.2, z: -.16, k: Math.min(.43, W * .5 / 4.5) },
   ] : [
     { x: 0, y: 1.15, z: -1.4, k: Math.min(1.2, W * .86 / 9.4) },
-    { x: 0, y: -.1, z: 0, k: .9 },
     { x: -W * .16, y: -.1, z: .16, k: .9 },
     { x: W * .14, y: 0, z: -.24, k: .92 },
+    { x: 0, y: -.1, z: 0, k: .9 },
     { x: W * .25, y: -.1, z: -.14, k: Math.min(.86, W * .3 / 4.5) },
   ];
 
