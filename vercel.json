@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/policies",
+      "destination": "/policies.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/brand-story",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/#contact",
+      "permanent": false
+    }
+  ]
+}
