@@ -19,6 +19,9 @@ const card = $('#card');
 $('#reach').addEventListener('click', () => card.showModal());
 const shutOutside = d => d.addEventListener('click', e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
 shutOutside(card);
+const rounds = $('#rounds');
+$('#invest').addEventListener('click', () => rounds.showModal());
+shutOutside(rounds);
 
 /* Behind the scenes (About page only) plays in a popup; YouTube is only contacted once it is opened */
 const scenes = $('#scenes'), reel = document.createElement('dialog');
