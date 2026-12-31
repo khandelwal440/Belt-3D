@@ -227,6 +227,7 @@ dialog .acts .buy{padding:0 14px;font-size:18px}
 .pair h2.long{font-size:clamp(28px,3.1vw,52px);line-height:1.08;letter-spacing:-.045em}
 .pair em{font-style:normal;color:#fff}
 .pair p{margin-top:22px;font-size:clamp(20px,1.8vw,28px);font-weight:400;line-height:1.35;letter-spacing:-.015em;max-width:22em}
+.pair>.stand{position:relative;z-index:1;margin-bottom:-4.074%} /* 44 of 1080: the bottle stands on the yellow section below */
 .pair div h2{padding:0}
 .flip>img{order:-1}
 .grape{background:var(--seam);color:var(--yellow)}
