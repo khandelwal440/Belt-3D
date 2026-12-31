@@ -272,15 +272,3 @@ dialog .acts .buy{padding:0 14px;font-size:18px}
   .plant img:first-of-type{aspect-ratio:4/3}
   .top h1{font-size:23vw}
 }
-
-/* policies page */
-.terms{background:var(--seam)}
-.terms main{padding:clamp(150px,15vw,220px) var(--pad) clamp(40px,6vw,90px);max-width:calc(820px + var(--pad)*2)}
-.terms h1{font-weight:500;font-size:clamp(60px,10vw,132px);line-height:.92;letter-spacing:-.065em}
-.terms main nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:28px;font-size:18px;line-height:44px}
-.terms main nav a,.terms main p a{color:var(--yellow);text-underline-offset:4px}
-.terms section{padding-top:clamp(48px,6vw,80px)}
-.terms h2{color:var(--yellow);font-weight:600;font-size:clamp(34px,4vw,54px);line-height:1;letter-spacing:-.05em}
-.terms h3{margin-top:32px;font-weight:600;font-size:22px;letter-spacing:-.03em}
-.terms main p{margin-top:14px;font-size:17px;font-weight:400;line-height:1.6;color:rgb(255 255 255/.88);overflow-wrap:anywhere}
-.terms .foot{min-height:0}
