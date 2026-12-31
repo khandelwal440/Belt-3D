@@ -158,6 +158,30 @@ dialog .acts .buy{padding:0 14px;font-size:18px}
 #rounds span{font-size:18px;font-weight:400;line-height:1.4}
 @media (max-width:560px){#rounds li{display:grid}}
 
+#rounds li button{display:contents;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+#rounds li:has(button){position:relative}
+#rounds li button b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+#rounds li button::after{content:"";position:absolute;inset:0}
+#rounds li:has(button):hover{background:rgb(22 10 32/.07)}
+#rounds li:has(:focus-visible){outline:3px solid var(--purple);outline-offset:-1px}
+
+/* seed round popup */
+#seed{width:min(480px,calc(100vw - 32px))}
+#seed h2{font-size:clamp(34px,8.6vw,44px)}
+#seed>p{margin-top:12px;font-size:18px;line-height:1.4}
+#seed .raised{margin:22px 0 20px}
+#seed .raised b{font-weight:600;font-size:20px;letter-spacing:-.03em}
+#seed .raised div{height:14px;margin-top:8px;border-radius:7px;background:rgb(22 10 32/.16);overflow:hidden}
+#seed .raised i{display:block;width:5%;height:100%;background:var(--purple)}
+#deck{margin-top:22px}
+#deck label{display:block;font-weight:600;font-size:18px;line-height:1.35;letter-spacing:-.02em}
+#deck div{display:flex;gap:10px;margin-top:10px}
+#deck input{flex:1;min-width:0;height:54px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:17px}
+#deck input::placeholder{color:#5d5168}
+#deck .buy{flex:none;min-height:54px;padding:0 24px;font-size:18px}
+#deck [role=status]{margin-top:10px;font-size:15px}
+#deck [role=status]:empty{display:none}
+
 /* behind the scenes popup */
 #reel{width:min(1100px,calc(100vw - 32px),calc((100dvh - 120px)*16/9));padding:0;border-radius:18px;background:var(--ink);color:#fff;overflow:hidden}
 #reel div{aspect-ratio:16/9}

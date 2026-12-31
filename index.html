@@ -93,9 +93,21 @@
   <form method="dialog"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
   <ul>
     <li><b>Angel round / Pre-seed 2026</b><span>Subscribed</span></li>
-    <li><b>Seed round</b><span>Open January 2027</span></li>
+    <li><button id="seed-open" type="button" aria-haspopup="dialog"><b>Seed round</b><span>Open January 2027</span></button></li>
     <li><b>Series A</b><span>Coming soon</span></li>
   </ul>
+</dialog>
+<dialog id="seed" aria-labelledby="seed-title">
+  <h2 id="seed-title">Seed round</h2>
+  <form method="dialog"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+  <div class="raised"><p><b>5% subscribed</b></p><div aria-hidden="true"><i></i></div></div>
+  <p>If you are bullish on the consumer space, let&rsquo;s work on this together.</p>
+  <p>FMCG background preferred, but not necessary.</p>
+  <form id="deck">
+    <label for="deck-email">Drop your email. We will send you the pitch deck.</label>
+    <div><input id="deck-email" name="email" type="email" required autocomplete="email" placeholder="Your email *"><button class="buy dark">Send</button></div>
+    <p role="status"></p>
+  </form>
 </dialog>
 <script type="module" src="main.js"></script>
 <script type="module" src="play.js"></script>

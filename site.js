@@ -23,6 +23,17 @@ const rounds = $('#rounds');
 $('#invest').addEventListener('click', () => rounds.showModal());
 shutOutside(rounds);
 
+/* Seed round: the request goes out from the visitor's own email app, as the site has no server */
+const seed = $('#seed'), INVEST = 'info@bhujbalfoods.com';
+$('#seed-open').addEventListener('click', () => seed.showModal());
+shutOutside(seed);
+$('#deck').addEventListener('submit', e => {
+  e.preventDefault();
+  const from = $('#deck-email').value.trim();
+  location.href = `mailto:${INVEST}?subject=${encodeURIComponent('Belt seed round: pitch deck request')}&body=${encodeURIComponent(`Please send me the Belt pitch deck.\n\nMy email: ${from}`)}`;
+  $('#deck [role=status]').textContent = `Press send in your email app to finish. If it did not open, write to ${INVEST}.`;
+});
+
 /* Behind the scenes (About page only) plays in a popup; YouTube is only contacted once it is opened */
 const scenes = $('#scenes'), reel = document.createElement('dialog');
 reel.id = 'reel'; reel.setAttribute('aria-label', 'Behind the scenes');
