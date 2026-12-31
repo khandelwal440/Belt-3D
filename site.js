@@ -20,12 +20,12 @@ $('#reach').addEventListener('click', () => card.showModal());
 const shutOutside = d => d.addEventListener('click', e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
 shutOutside(card);
 
-/* Behind the scenes plays in a popup; YouTube is only contacted once it is opened */
+/* Behind the scenes (About page only) plays in a popup; YouTube is only contacted once it is opened */
 const scenes = $('#scenes'), reel = document.createElement('dialog');
 reel.id = 'reel'; reel.setAttribute('aria-label', 'Behind the scenes');
 reel.innerHTML = '<form method="dialog"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form><div></div>';
 document.body.append(reel); shutOutside(reel);
-scenes.addEventListener('click', e => {
+if (scenes) scenes.addEventListener('click', e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return; // a deliberate new tab still works
   e.preventDefault();
   const f = document.createElement('iframe');
