@@ -268,7 +268,6 @@ dialog .acts .buy{padding:0 14px;font-size:18px}
   .shops img:nth-child(1){grid-column:1/-1}
   .shops img:nth-child(2){aspect-ratio:4/5}
   .trio img{height:112vw}
-  .pair>.ad{-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
   .trio figure:first-child img{object-position:50% 60%}
   .plant img:first-of-type{aspect-ratio:4/3}
   .top h1{font-size:23vw}
