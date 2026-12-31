@@ -23,15 +23,30 @@ const rounds = $('#rounds');
 $('#invest').addEventListener('click', () => rounds.showModal());
 shutOutside(rounds);
 
-/* Seed round: the request goes out from the visitor's own email app, as the site has no server */
-const seed = $('#seed'), INVEST = 'info@bhujbalfoods.com';
+/* Seed round: Web3Forms emails each request to the inbox its access key belongs to (the key is public by design).
+   Until a key is set, the request opens in the visitor's own email app instead. */
+const seed = $('#seed'), deck = $('#deck'), INVEST = 'sarvesh@bhujbalfoods.com', KEY = '47ff5c44-35a1-44c9-b256-2e73efa61eec';
 $('#seed-open').addEventListener('click', () => seed.showModal());
 shutOutside(seed);
-$('#deck').addEventListener('submit', e => {
+deck.addEventListener('submit', async e => {
   e.preventDefault();
-  const from = $('#deck-email').value.trim();
-  location.href = `mailto:${INVEST}?subject=${encodeURIComponent('Belt seed round: pitch deck request')}&body=${encodeURIComponent(`Please send me the Belt pitch deck.\n\nMy email: ${from}`)}`;
-  $('#deck [role=status]').textContent = `Press send in your email app to finish. If it did not open, write to ${INVEST}.`;
+  const from = $('#deck-email').value.trim(), say = t => { $('[role=status]', deck).textContent = t; }, send = $('.buy', deck);
+  if (send.disabled) return;
+  if (!KEY) {
+    location.href = `mailto:${INVEST}?subject=${encodeURIComponent('Belt seed round: pitch deck request')}&body=${encodeURIComponent(`Please send me the Belt pitch deck.\n\nMy email: ${from}`)}`;
+    say(`Press send in your email app to finish. If it did not open, write to ${INVEST}.`);
+    return;
+  }
+  send.disabled = true; say('Sending...');
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: KEY, subject: 'New investor interest in Belt', from_name: 'Belt website', email: from, message: 'This person has shown interest in investing in Belt and asked for the pitch deck. Reply to this email to reach them.', botcheck: $('[name=botcheck]', deck).checked })
+    });
+    if (!r.ok || !(await r.json()).success) throw 0;
+    deck.reset(); say('Thank you! We will get back to you soon.');
+  } catch { say(`That did not go through. Please write to ${INVEST}.`); }
+  send.disabled = false;
 });
 
 /* Behind the scenes (About page only) plays in a popup; YouTube is only contacted once it is opened */
